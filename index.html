@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đoàn Nguyễn Hoàng Anh Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(243, 232, 255, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(147, 51, 234, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(147, 51, 234, 0.5);
+        }
+
+        /* Ambient Dreamy Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.55;
+            animation: float 18s infinite alternate ease-in-out;
+        }
+        .blob-1 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #8ec5fc 0%, #e0c3fc 100%);
+            top: 5%;
+            left: -10%;
+        }
+        .blob-2 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, #fbc2eb 0%, #a6c1ee 100%);
+            bottom: 15%;
+            right: -5%;
+            animation-delay: -6s;
+        }
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #ffecd2 0%, #fcb69f 100%);
+            top: 45%;
+            left: 25%;
+            animation-delay: -12s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            50% { transform: translate(50px, -70px) scale(1.15) rotate(180deg); }
+            100% { transform: translate(-30px, 30px) scale(0.9) rotate(360deg); }
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(147, 51, 234, 0.4);
+            box-shadow: 0 12px 30px rgba(147, 51, 234, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-[#f3e8ff] via-[#e0f2fe] to-[#fef3c7] text-[#1e1b4b] font-sans relative overflow-x-hidden min-h-screen">
+
+    <!-- Ambient Dreamy Background Blobs (Isolated wrapper to prevent overflow scrollbar) -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 w-full px-6 py-4 transition-all duration-300">
+        <nav class="max-w-6xl mx-auto glass-panel rounded-full px-6 py-3 flex items-center justify-between">
+            <a href="#" class="font-serif text-xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-purple-500 animate-pulse"></i>
+                HA.Portfolio
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-slate-600 hover:text-purple-600 transition-colors">Giới thiệu</a>
+                <a href="#projects" class="text-slate-600 hover:text-purple-600 transition-colors">Bài tập thực hành</a>
+                <a href="#responsible-ai" class="text-slate-600 hover:text-purple-600 transition-colors">Đạo đức AI</a>
+                <a href="#reflection" class="text-slate-600 hover:text-purple-600 transition-colors">Tổng kết</a>
+            </div>
+            <div>
+                <a href="https://drive.google.com/drive/folders/1MSFXxT8_788KXgi4R-Vi9ehyLpSzScYU?usp=drive_link" target="_blank" class="text-xs md:text-sm font-semibold bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-5 py-2.5 rounded-full hover:shadow-lg hover:shadow-purple-200 transition-all transform hover:scale-105 flex items-center gap-2">
+                    <i data-lucide="cloud-lightning" class="w-4 h-4"></i>
+                    Xem bài tập trên GG drive
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero / Profile Section (Adjusted top padding to avoid overlap under the sticky navbar) -->
+    <section id="about" class="max-w-6xl mx-auto px-6 pt-24 pb-12 md:pt-36 md:pb-20 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+        <!-- Text intro -->
+        <div class="md:col-span-7 space-y-6 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/60 border border-purple-200/50 text-xs font-semibold text-purple-700 animate-bounce">
+                <span>✨ Học phần: Nhập môn Công nghệ số & Trí tuệ nhân tạo</span>
+            </div>
+            <!-- Name Focus Title (Using "leading-snug" to give Vietnamese diacritics vertical breathing room) -->
+            <div class="space-y-2">
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-snug text-slate-900">
+                    Đoàn Nguyễn<br>Hoàng Anh
+                </h1>
+                <p class="text-lg md:text-xl font-medium text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">
+                    Sinh viên ngành Sư phạm tiếng Anh | ULIS - ĐHQGHN
+                </p>
+            </div>
+            <p class="text-slate-600 text-base md:text-lg leading-relaxed max-w-xl">
+                Chào mọi người, mình là Hoàng Anh. Hiện tại mình đang theo học ngành Sư phạm tiếng Anh tại ULIS. Trang web nhỏ xinh này là nơi mình lưu lại những trải nghiệm tự mày mò, các bài thực hành và một vài suy nghĩ nho nhỏ trong quá trình chập chững làm quen với công nghệ số và AI.
+            </p>
+            <div class="p-4 glass-card rounded-2xl flex flex-wrap gap-4 text-xs md:text-sm justify-center md:justify-start">
+                <div><span class="text-slate-400 block">Mã số sinh viên</span><strong class="text-indigo-950 font-semibold">25040005</strong></div>
+                <div class="border-r border-slate-300"></div>
+                <div><span class="text-slate-400 block">Ngành học</span><strong class="text-indigo-950 font-semibold">Sư phạm tiếng Anh</strong></div>
+                <div class="border-r border-slate-300"></div>
+                <div><span class="text-slate-400 block">Đơn vị đào tạo</span><strong class="text-indigo-950 font-semibold">ULIS - ĐHQGHN</strong></div>
+            </div>
+        </div>
+
+        <!-- Polaroid Avatar Photo -->
+        <div class="md:col-span-5 flex justify-center">
+            <div class="relative group">
+                <!-- Outer glowing blob behind avatar -->
+                <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-purple-400 via-pink-400 to-sky-400 opacity-40 blur-lg group-hover:opacity-75 transition-opacity duration-500 animate-pulse"></div>
+                
+                <!-- White Polaroid border container -->
+                <div class="relative bg-white p-4 pb-8 rounded-2xl shadow-xl transform -rotate-2 group-hover:rotate-0 transition-transform duration-500 max-w-[280px] md:max-w-[320px] border border-slate-100">
+                    <img src="Hình 1.jpg" alt="Đoàn Nguyễn Hoàng Anh" class="rounded-lg object-cover aspect-[4/5] w-full filter saturate-100 contrast-95">
+                    <div class="mt-4 text-center font-serif text-[#7c3aed] font-semibold text-lg italic">
+                        Hoàng Anh - ULISer 🌟
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drive CTA Banner -->
+    <section class="max-w-6xl mx-auto px-6 mb-16">
+        <div class="glass-panel rounded-3xl p-8 md:p-12 text-center relative overflow-hidden flex flex-col items-center justify-center gap-6">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-200/20 via-pink-200/20 to-sky-200/20 pointer-events-none"></div>
+            <i data-lucide="folder-git" class="w-12 h-12 text-purple-500 animate-pulse"></i>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-slate-800">Thư viện bài tập lưu trữ trực tuyến</h2>
+            <p class="text-slate-600 max-w-xl text-sm md:text-base">
+                Để thuận tiện cho việc xem trực quan và đầy đủ các báo cáo chi tiết cùng kịch bản câu lệnh gốc, mọi người có thể ghé thăm thư mục Google Drive của mình thông qua liên kết dưới này nhé.
+            </p>
+            <a href="https://drive.google.com/drive/folders/1MSFXxT8_788KXgi4R-Vi9ehyLpSzScYU?usp=drive_link" target="_blank" class="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-purple-300 transition-all transform hover:-translate-y-1">
+                <i data-lucide="external-link" class="w-5 h-5"></i>
+                Xem bài tập trên GG drive
+            </a>
+        </div>
+    </section>
+
+    <!-- Assignments Portfolio Grid -->
+    <section id="projects" class="max-w-6xl mx-auto px-6 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold">Các bài tập thực hành của mình</h2>
+            <p class="text-slate-500 text-sm md:text-base">
+                Dưới đây là chuỗi 6 bài thực hành từ cơ bản đến nâng cao mà mình đã tự mày mò làm trong 6 tuần học vừa qua.
+            </p>
+        </div>
+
+        <!-- Dynamic Grid Container -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Cards generated by JS -->
+        </div>
+    </section>
+
+    <!-- Interactive AI Responsible Checkup Tool -->
+    <section id="responsible-ai" class="max-w-6xl mx-auto px-6 py-16">
+        <div class="glass-panel rounded-3xl p-8 md:p-12 border border-purple-200">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <h2 class="font-serif text-2xl md:text-3xl font-bold">Cùng thử kiểm tra<br>độ an toàn khi dùng AI nhé!</h2>
+                    <p class="text-slate-600 text-sm md:text-base">
+                        Dựa trên bộ nguyên tắc tự học mà mình viết ở <strong class="text-indigo-950">Tuần 6</strong>, bạn có thể gạt thử các lựa chọn bên cạnh xem thói quen dùng AI của mình đang ở vùng "Đèn Xanh" an toàn hay "Đèn Đỏ" nguy cơ nha!
+                    </p>
+                    <div class="p-4 bg-purple-50/60 rounded-2xl border border-purple-100 text-xs text-purple-900 italic">
+                        "Điểm mấu chốt của việc dùng AI không phải là cấm đoán, mà là sự trung thực, minh bạch về nguồn gốc của bài viết." — Hoàng Anh
+                    </div>
+                </div>
+
+                <!-- Interactive Playground Box -->
+                <div class="lg:col-span-7 bg-white/70 backdrop-blur rounded-2xl p-6 border border-slate-100 shadow-sm space-y-6">
+                    <h3 class="font-semibold text-sm tracking-wider uppercase text-slate-400">Trình kiểm định hành vi:</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Toggle 1 -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50/80 transition-colors">
+                            <span class="text-xs md:text-sm text-slate-700 pr-4">1. Chỉ dùng AI để brainstorm ý tưởng & dàn bài, sau đó tự viết và diễn đạt lại 100%.</span>
+                            <label class="relative inline-flex items-center cursor-pointer select-none">
+                                <input type="checkbox" id="toggle-1" checked class="sr-only peer" onchange="evaluateAcademicStatus()">
+                                <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+                        <!-- Toggle 2 -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50/80 transition-colors">
+                            <span class="text-xs md:text-sm text-slate-700 pr-4">2. Sao chép nguyên văn tất cả những gì AI viết ra rồi nộp bài luôn không chỉnh sửa.</span>
+                            <label class="relative inline-flex items-center cursor-pointer select-none">
+                                <input type="checkbox" id="toggle-2" class="sr-only peer" onchange="evaluateAcademicStatus()">
+                                <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+                            </label>
+                        </div>
+                        <!-- Toggle 3 -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50/80 transition-colors">
+                            <span class="text-xs md:text-sm text-slate-700 pr-4">3. Luôn kiểm chứng lại mọi số liệu và nguồn trích dẫn học thuật mà AI gợi ý.</span>
+                            <label class="relative inline-flex items-center cursor-pointer select-none">
+                                <input type="checkbox" id="toggle-3" checked class="sr-only peer" onchange="evaluateAcademicStatus()">
+                                <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Visual Status Output Indicator -->
+                    <div id="checkup-status" class="p-4 rounded-xl flex items-center gap-3 transition-colors duration-300">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Personal Reflection -->
+    <section id="reflection" class="max-w-6xl mx-auto px-6 py-12 mb-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <!-- Left panel: visual illustration -->
+            <div class="md:col-span-4 glass-card rounded-2xl p-6 border border-purple-200 flex flex-col justify-between h-full min-h-[300px]">
+                <div class="space-y-4">
+                    <div class="p-3 bg-purple-100 rounded-xl w-12 h-12 flex items-center justify-center text-purple-600">
+                        <i data-lucide="compass"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold">Đột Phá Tư Duy</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Chuyển từ thói quen "tạo mọi thứ từ số không" sang kỹ năng "phối hợp, chọn lọc và tinh chỉnh thông tin tối ưu".
+                    </p>
+                </div>
+                <div class="border-t pt-4 text-xs text-slate-400">
+                    Năng lực cốt lõi được định hình từ nền tảng ứng dụng công nghệ số có trách nhiệm.
+                </div>
+            </div>
+
+            <!-- Right panel: detailed write-up text -->
+            <div class="md:col-span-8 space-y-6">
+                <span class="text-xs uppercase font-semibold text-purple-500 tracking-wider">Tổng kết & Suy ngẫm cá nhân</span>
+                <h2 class="font-serif text-3xl font-bold">Thích ứng một cách chủ động trong thời đại số</h2>
+                <div class="text-slate-600 text-sm md:text-base space-y-4 leading-relaxed">
+                    <p>
+                        Hoàn thành những bài thực hành độc lập này không chỉ giúp mình đạt được mục tiêu học tập, mà còn mở ra cho mình một góc nhìn rất mới của một giáo viên tiếng Anh tương lai. Mình dần nhận ra công nghệ hay AI không bao giờ thay thế được tư duy tự thân, sự kết nối cảm xúc của con người, nhưng người biết chủ động làm chủ công nghệ chắc chắn sẽ có nhiều bệ phóng tốt hơn.
+                    </p>
+                    <p>
+                        Qua chuỗi 6 tuần trải nghiệm: Từ học cách tổ chức file học tập quy củ (Tuần 1); xây dựng thói quen nghiên cứu học thuật khoa học (Tuần 2); viết câu lệnh tối ưu hỗ trợ thiết kế bài giảng (Tuần 3); học cách làm việc và xử lý bất đồng nhóm trực tuyến (Tuần 4); thiết kế infographic phối hợp AI (Tuần 5)... Mình đã cố gắng giữ gìn tinh thần tự học, nỗ lực hết mình để mỗi sản phẩm đều phản ánh đúng sức học thực tế của bản thân.
+                    </p>
+                </div>
+                <div class="pt-2 flex flex-wrap gap-2">
+                    <span class="bg-purple-100/60 text-purple-700 px-3 py-1 rounded-full text-xs font-semibold">Tư duy phản biện</span>
+                    <span class="bg-indigo-100/60 text-indigo-700 px-3 py-1 rounded-full text-xs font-semibold">Prompt Engineering</span>
+                    <span class="bg-sky-100/60 text-sky-700 px-3 py-1 rounded-full text-xs font-semibold">Cộng tác số từ xa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple humble footer -->
+    <footer class="border-t border-purple-200/50 py-8 bg-white/20 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-6 space-y-2">
+            <p>© 2026 Đoàn Nguyễn Hoàng Anh. Thiết kế Portfolio cá nhân phục vụ học phần ULIS.</p>
+            <p class="text-[10px] italic">"Công nghệ nâng tầm tri thức - Tri thức dẫn lối tương lai"</p>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Detail Modal overlay container -->
+    <div id="project-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <!-- Modal Content box container -->
+        <div class="bg-white/90 backdrop-blur-xl rounded-3xl max-w-2xl w-full mx-4 overflow-hidden border border-white/40 shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col">
+            <!-- Modal Header wrapper -->
+            <div class="p-6 border-b border-purple-100 flex items-center justify-between bg-gradient-to-r from-purple-50/50 to-indigo-50/50">
+                <div>
+                    <span id="modal-week-tag" class="text-xs uppercase font-bold text-purple-600 tracking-wider">Tuần 1</span>
+                    <h3 id="modal-title" class="font-serif text-xl md:text-2xl font-bold text-slate-900 mt-1">Bài thực hành</h3>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-4 h-4 text-slate-600"></i>
+                </button>
+            </div>
+
+            <!-- Tab Buttons controls -->
+            <div class="flex border-b border-slate-100 bg-slate-50/50 text-xs md:text-sm">
+                <button onclick="switchTab('process')" id="tab-btn-process" class="flex-1 py-3 text-center font-semibold border-b-2 transition-colors border-purple-500 text-purple-600">Mục tiêu & Quy trình</button>
+                <button onclick="switchTab('product')" id="tab-btn-product" class="flex-1 py-3 text-center font-semibold border-b-2 transition-colors border-transparent text-slate-500 hover:text-slate-800">Sản phẩm thực tế</button>
+                <button onclick="switchTab('reflection')" id="tab-btn-reflection" class="flex-1 py-3 text-center font-semibold border-b-2 transition-colors border-transparent text-slate-500 hover:text-slate-800">Sử dụng AI & Bài học</button>
+            </div>
+
+            <!-- Scrollable content panel -->
+            <div id="modal-body" class="p-6 overflow-y-auto flex-1 space-y-4">
+                <!-- Swapped dynamically by Javascript -->
+            </div>
+
+            <!-- Modal Footer area -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-3">
+                <button onclick="closeModal()" class="text-xs md:text-sm font-semibold bg-slate-200 hover:bg-slate-300 px-5 py-2.5 rounded-full text-slate-700 transition-colors">Đóng cửa sổ</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JS Logics -->
+    <script>
+        // Week 1 - 6 Content database based entirely on user's real homework output
+        const projects = [
+            {
+                id: 1,
+                week: "Tuần 1",
+                title: "Thao tác cơ bản với tệp tin và thư mục",
+                tag: "Hệ điều hành & File",
+                icon: "folder-open",
+                desc: "Thực hành quy chuẩn cấu trúc thư mục học tập cá nhân, tối ưu hóa lưu trữ và làm quen các thao tác quản lý file an toàn.",
+                tabs: {
+                    process: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Quy trình thực hiện chuẩn 12 bước:</h4>
+                        <ol class="list-decimal pl-5 space-y-2 text-slate-600 text-xs md:text-sm leading-relaxed">
+                            <li>Nhấn tổ hợp phím <code>Windows + E</code> để mở công cụ File Explorer hệ thống.</li>
+                            <li>Truy cập vào phân vùng ổ đĩa <code>D:</code> để thiết lập không gian lưu trữ bài tập học tập lâu dài.</li>
+                            <li>Click chuột phải vào khoảng trống, chọn New -> Folder, đặt tên thư mục gốc là <code>ThucHanh_DoanNguyenHoangAnh</code>.</li>
+                            <li>Nhấp đúp chuột để truy cập trực tiếp thư mục vừa tạo.</li>
+                            <li>Tạo một tệp văn bản thô sơ khai bằng cách chọn New -> Text Document, đặt tên tệp ban đầu là <code>GhiChu.txt</code>.</li>
+                            <li>Nhấp chuột phải vào tệp vừa tạo, chọn Rename để đổi tên thành <code>GhiChuQuanTrong.txt</code>.</li>
+                            <li>Tiếp tục tạo một thư mục con đồng cấp bên trong và đặt tên là <code>TaiLieu</code>.</li>
+                            <li>Sao chép tệp tin bằng cách chuột phải vào <code>GhiChuQuanTrong.txt</code> -> Copy -> truy cập thư mục con <code>TaiLieu</code> -> dán bằng lệnh Paste.</li>
+                            <li>Quay lại thư mục gốc ban đầu, tạo một tệp mới tên <code>DiChuyen.txt</code>. Sử dụng lệnh <code>Cut</code> để di chuyển hẳn tệp này vào thư mục con <code>TaiLieu</code>.</li>
+                            <li>Tại thư mục con <code>TaiLieu</code>, chọn tệp <code>GhiChuQuanTrong.txt</code> và nhấn Delete để đưa tệp này vào Thùng rác (Recycle Bin).</li>
+                            <li>Chọn tệp <code>DiChuyen.txt</code>, nhấn giữ tổ hợp phím <code>Shift + Delete</code> để xóa vĩnh viễn tệp ra khỏi máy tính.</li>
+                            <li>Quay ra màn hình chính, truy cập Recycle Bin, nhấp chuột phải vào tệp <code>GhiChuQuanTrong.txt</code> chọn <code>Restore</code> để khôi phục tệp về lại thư mục ban đầu.</li>
+                        </ol>
+                    `,
+                    product: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Sơ đồ cấu trúc thư mục kết quả:</h4>
+                        <div class="bg-slate-900 text-slate-200 p-4 rounded-xl font-mono text-xs mb-3 shadow-inner leading-relaxed">
+                            D:/ThucHanh_DoanNguyenHoangAnh/<br>
+                            ├── TaiLieu/<br>
+                            │   ├── GhiChuQuanTrong.txt  (Đã sao chép an toàn)<br>
+                            │   └── [DiChuyen.txt]       (Đã xóa vĩnh viễn bằng Shift + Del)<br>
+                            └── GhiChuQuanTrong.txt      (Khôi phục thành công từ Recycle Bin)<br>
+                        </div>
+                        <p class="text-xs text-slate-500 italic">
+                            * Minh chứng thực tế về các bước thực hành này đã được mình chụp màn hình lại rất đầy đủ và đính kèm trong báo cáo tuần 1.
+                        </p>
+                    `,
+                    reflection: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Bài học nho nhỏ về tổ chức:</h4>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed mb-3">
+                            Mặc dù đây đều là các thao tác cơ bản nhất của máy tính, việc rèn luyện thói quen tổ chức tài nguyên học tập khoa học giúp ích cho mình rất nhiều trong việc lưu trữ tài liệu giáo án và bài giảng của ngành Sư phạm sau này.
+                        </p>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed font-semibold">
+                            💡 Gợi ý nhỏ: Luôn đặt tên file không dấu, viết hoa các chữ cái đầu từ và ngăn cách bằng dấu gạch dưới để tăng hiệu suất quản lý tài liệu.
+                        </p>
+                    `
+                }
+            },
+            {
+                id: 2,
+                week: "Tuần 2",
+                title: "Tìm kiếm và đánh giá thông tin học thuật",
+                tag: "Kỹ năng Nghiên cứu",
+                icon: "search",
+                desc: "Thiết kế chiến lược tìm kiếm thông tin bằng toán tử logic Boolean nâng cao và sàng lọc 10 nguồn tài liệu tham khảo đáng tin cậy.",
+                tabs: {
+                    process: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Xác định Đề tài & Cú pháp tìm kiếm:</h4>
+                        <div class="p-3 bg-purple-50 rounded-xl border-l-4 border-purple-400 mb-4 text-xs md:text-sm">
+                            <span class="block text-[10px] text-purple-600 font-bold uppercase">Đề tài nghiên cứu lựa chọn:</span>
+                            <strong>“Ứng dụng Trí tuệ Nhân tạo (AI) và các Công cụ Số trong việc Phát triển Kỹ năng Viết tiếng Anh Học thuật của Sinh viên năm nhất”.</strong>
+                        </div>
+                        <h5 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Cú pháp Boolean tiếng Anh:</h5>
+                        <div class="bg-indigo-950 text-indigo-200 p-3 rounded-lg font-mono text-[10px] md:text-xs mb-3 shadow-inner">
+                            "Artificial Intelligence" OR "AI tools" AND "English academic writing" AND "EFL students" OR "first-year students" AND "digital technology in education"
+                        </div>
+                        <h5 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Cú pháp Boolean tiếng Việt:</h5>
+                        <div class="bg-indigo-950 text-indigo-200 p-3 rounded-lg font-mono text-[10px] md:text-xs mb-3 shadow-inner">
+                            "Trí tuệ nhân tạo" AND "viết tiếng Anh học thuật" AND "công nghệ số trong giáo dục" AND "sinh viên năm nhất"
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Truy vấn được quét qua các cơ sở dữ liệu học thuật lớn bao gồm Google Scholar, ResearchGate và hệ thống thư viện điện tử tích hợp của Thư viện Đại học Quốc gia Hà Nội (VNU-LIC). Mình đã lọc từ 25 nguồn để chọn ra 10 nguồn tin cậy nhất.
+                        </p>
+                    `,
+                    product: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Danh mục 10 nguồn tài liệu chuẩn hóa Harvard Style:</h4>
+                        <div class="space-y-3 overflow-y-auto max-h-[300px] text-xs">
+                            <div class="p-2 bg-slate-50 rounded border border-slate-100">
+                                <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[10px] font-bold">Xếp hạng: Rất tốt</span>
+                                <p class="mt-1"><strong>Hockly, N. (2023)</strong> 'Artificial intelligence in English language teaching', <em>ELT Journal</em>, 77(1), pp. 101–105.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded border border-slate-100">
+                                <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[10px] font-bold">Xếp hạng: Rất tốt</span>
+                                <p class="mt-1"><strong>Warschauer, M. and Grimes, D. (2018)</strong> 'Automated writing evaluation in the classroom', <em>Pedagogies</em>, 13(1), pp. 22–42.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded border border-slate-100">
+                                <span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[10px] font-bold">Xếp hạng: Tốt</span>
+                                <p class="mt-1"><strong>UNESCO (2023)</strong> <em>Guidance for generative AI in education and research</em>. Paris: UNESCO.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded border border-slate-100">
+                                <span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[10px] font-bold">Xếp hạng: Tốt</span>
+                                <p class="mt-1"><strong>Stockwell, G. (2022)</strong> <em>Mobile Assisted Language Learning</em>. Cambridge: Cambridge University Press.</p>
+                            </div>
+                        </div>
+                    `,
+                    reflection: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Bộ 5 Tiêu chí kiểm định nguồn:</h4>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed mb-4">
+                            Để có các nguồn bài viết chuẩn học thuật, mình đánh giá rất kỹ từng tài liệu theo 5 tiêu chí chuẩn hóa:
+                        </p>
+                        <div class="grid grid-cols-5 gap-2 text-center text-[10px] md:text-xs">
+                            <div class="p-2 bg-purple-50 rounded"><strong>Tác giả</strong>(Authority)</div>
+                            <div class="p-2 bg-purple-50 rounded"><strong>Nhà XB</strong>(Publisher)</div>
+                            <div class="p-2 bg-purple-50 rounded"><strong>PP Luận</strong>(Methodology)</div>
+                            <div class="p-2 bg-purple-50 rounded"><strong>Trích dẫn</strong>(Citations)</div>
+                            <div class="p-2 bg-purple-50 rounded"><strong>Cập nhật</strong>(Currency)</div>
+                        </div>
+                    `
+                }
+            },
+            {
+                id: 3,
+                week: "Tuần 3",
+                title: "Viết Prompt hiệu quả cho tác vụ học tập",
+                tag: "Kỹ nghệ Prompt",
+                icon: "terminal",
+                desc: "Thử nghiệm cấu trúc câu lệnh chuyên nghiệp bằng cách phối hợp linh hoạt vai trò (Role), sơ đồ tư duy (CoT) và ví dụ mẫu (Few-shot).",
+                tabs: {
+                    process: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Thực nghiệm trên 3 Tác vụ thực tế:</h4>
+                        <div class="space-y-3 text-xs md:text-sm">
+                            <div class="p-2 bg-slate-50 rounded border-l-4 border-indigo-400">
+                                <strong>Tác vụ 1: Tóm tắt bài nghiên cứu học thuật về phương pháp "Extensive Reading"</strong>
+                                <p class="text-slate-500 text-xs mt-1">Yêu cầu AI trích xuất nhanh các luận điểm chính xác để làm tư liệu học tập.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded border-l-4 border-indigo-400">
+                                <strong>Tác vụ 2: Giảng giải khái niệm "Morpheme" (Hình vị) phức tạp trong Ngôn ngữ học</strong>
+                                <p class="text-slate-500 text-xs mt-1">AI cần phân tích trực quan phân biệt Free Morpheme & Bound Morpheme một cách dễ hiểu nhất cho sinh viên sư phạm mới vào trường.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded border-l-4 border-indigo-400">
+                                <strong>Tác vụ 3: Thiết kế đề thi ôn tập ngữ pháp Đảo ngữ (Inversion)</strong>
+                                <p class="text-slate-500 text-xs mt-1">Tạo bộ 5 câu hỏi trắc nghiệm MCQ phân hóa có giải thích chi tiết bẫy ngữ pháp.</p>
+                            </div>
+                        </div>
+                    `,
+                    product: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Ví dụ câu lệnh nâng cao mình thiết kế (Tác vụ 2):</h4>
+                        <div class="bg-indigo-950 text-indigo-100 p-4 rounded-xl font-mono text-[10px] md:text-xs mb-3 shadow-inner leading-relaxed">
+                            "Đóng vai là một Giáo sư Ngôn ngữ học có phương pháp giảng dạy lôi cuốn. Hãy giải thích khái niệm Morpheme, Free morpheme và Bound morpheme cho một sinh viên năm nhất vừa nhập học. Sử dụng phương pháp Chain-of-Thought bằng cách: Đầu tiên đưa ra một ẩn dụ thực tế (ví dụ: các khối gạch Lego), sau đó mới đi vào định nghĩa khoa học, và cuối cùng phân tích cấu trúc của từ 'unhappiness' làm ví dụ mẫu từng bước một. Hãy đảm bảo giọng điệu gần gũi nhưng chuẩn xác."
+                        </div>
+                        <p class="text-xs text-emerald-700 bg-emerald-50 p-2 rounded">
+                            ✨ <strong>Kết quả:</strong> AI đưa ra bài học sinh động nhờ ẩn dụ gạch Lego, giúp sinh viên năm nhất Sư phạm Anh tiếp thu khái niệm học thuật rất tự nhiên. Xếp hạng: <strong class="uppercase">Rất tốt</strong>.
+                        </p>
+                    `,
+                    reflection: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Kinh nghiệm viết Prompt đúc kết được:</h4>
+                        <ul class="list-disc pl-5 text-xs md:text-sm text-slate-600 space-y-1">
+                            <li><strong>Xác định rõ vai trò:</strong> Giới hạn ngữ cảnh (Context) cụ thể để AI không đưa ra các phản hồi quá chung chung.</li>
+                            <li><strong>Yêu cầu suy nghĩ từng bước:</strong> Tránh hiện tượng AI "ảo tưởng" (hallucination) dữ liệu hoặc trả lời sai bối cảnh.</li>
+                            <li><strong>Ràng buộc đầu ra (Constraints):</strong> Giới hạn rõ ràng định dạng (bảng biểu, gạch đầu dòng, giới hạn số từ).</li>
+                        </ul>
+                    `
+                }
+            },
+            {
+                id: 4,
+                week: "Tuần 4",
+                title: "Ứng dụng công cụ trực tuyến trong dự án nhóm",
+                tag: "Cộng tác số từ xa",
+                icon: "users",
+                desc: "Đảm nhận vai trò 'Nghiên cứu kỹ thuật số' trong nhóm 11, học cách điều phối và cộng tác trực tuyến bằng Google Workspace đám mây.",
+                tabs: {
+                    process: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Các công cụ mình và nhóm đã triển khai:</h4>
+                        <ul class="text-xs md:text-sm text-slate-600 space-y-2">
+                            <li>📊 <strong>Google Sheets:</strong> Thống kê chi tiết nhiệm vụ và theo dõi hạn hoàn thành (Deadline) của từng thành viên trong nhóm.</li>
+                            <li>📝 <strong>Google Docs:</strong> Đồng biên tập trực tuyến tài liệu báo cáo đề tài “AI trong tạo học liệu”. Nhận xét chéo qua bình luận (Comments).</li>
+                            <li>💾 <strong>Google Drive:</strong> Lưu trữ dữ liệu chung, phân loại kịch bản prompts và hình ảnh minh chứng đồng bộ.</li>
+                            <li>🎥 <strong>Google Meet:</strong> Tổ chức họp thảo luận chuyên môn, share screen báo cáo tiến độ và góp ý trực tiếp.</li>
+                        </ul>
+                    `,
+                    product: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Các khó khăn thực tế và giải pháp khắc phục:</h4>
+                        <div class="space-y-2 text-xs">
+                            <div class="p-2 bg-rose-50 border-l-4 border-rose-400 rounded">
+                                <strong>Lệch lịch học cá nhân và khó hẹn giờ họp nhóm</strong>
+                                <p class="text-slate-600 mt-1">⇒ <strong>Giải pháp:</strong> Thống nhất thời gian họp ngắn qua Meet, quy định cuộc họp <strong class="text-indigo-900">không quá 45 - 60 phút</strong> để tối đa hóa hiệu suất.</p>
+                            </div>
+                            <div class="p-2 bg-amber-50 border-l-4 border-amber-400 rounded">
+                                <strong>Xáo trộn nội dung khi nhiều bạn cùng chỉnh sửa Docs</strong>
+                                <p class="text-slate-600 mt-1">⇒ <strong>Giải pháp:</strong> Chia phần viết trên Sheets trước. Khi chỉnh sửa chéo, bắt buộc chuyển sang chế độ <strong class="text-indigo-900">"Đóng góp ý kiến" (Suggesting)</strong> để tôn trọng người viết gốc.</p>
+                            </div>
+                        </div>
+                    `,
+                    reflection: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Bài học kỹ năng mềm:</h4>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                            Quá trình làm bài tập nhóm giúp mình hiểu ra rằng công cụ số tuy rất mạnh mẽ, nhưng sự chủ động, tôn trọng lẫn nhau và tính kỷ luật tự giác của từng thành viên mới là chìa khóa tạo nên một tập thể đoàn kết.
+                        </p>
+                    `
+                }
+            },
+            {
+                id: 5,
+                week: "Tuần 5",
+                title: "Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung",
+                tag: "Sáng tạo Nội dung Số",
+                icon: "palette",
+                desc: "Thiết kế Infographic quy trình 4 bước 'Xanh hóa văn phòng làm việc' bằng cách kết hợp nhịp nhàng 3 công cụ AI đột phá.",
+                tabs: {
+                    process: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Quy trình kết hợp 3 công cụ AI:</h4>
+                        <div class="grid grid-cols-3 gap-3 text-center text-xs mb-3">
+                            <div class="p-2 bg-slate-50 rounded">
+                                <strong>Lên Nội dung</strong>
+                                <span class="block text-[10px] text-slate-500">Google Gemini</span>
+                                <p class="text-[9px] text-slate-400 mt-1">Sáng tác nội dung 4 bước xanh hóa ngắn dưới 15 từ.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded">
+                                <strong>Hình ảnh minh họa</strong>
+                                <span class="block text-[10px] text-slate-500">DALL-E</span>
+                                <p class="text-[9px] text-slate-400 mt-1">Tạo ảnh phẳng "flat illustration" làm hình nền header.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded">
+                                <strong>Thiết kế & Bố cục</strong>
+                                <span class="block text-[10px] text-slate-500">Canva AI</span>
+                                <p class="text-[9px] text-slate-400 mt-1">Lắp ghép các phần, tìm kiếm icon tối giản đồng bộ.</p>
+                            </div>
+                        </div>
+                    `,
+                    product: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Nội dung Infographic 4 Bước Xanh hóa Văn phòng:</h4>
+                        <div class="border rounded-xl p-3 bg-slate-50 font-sans text-xs space-y-2">
+                            <div class="text-center font-bold text-emerald-800">HÀNH TRÌNH 4 BƯỚC XANH HÓA VĂN PHÒNG LÀM VIỆC</div>
+                            <p><strong>1. In ấn thông minh:</strong> Hạn chế in ấn bừa bãi, dùng phần mềm số quản lý văn bản.</p>
+                            <p><strong>2. Điện năng thông minh:</strong> Tắt máy tính cuối ngày, dùng cảm biến nhiệt độ tự động.</p>
+                            <p><strong>3. Giảm nhựa một lần:</strong> Ưu tiên dùng bình nước cá nhân để bảo vệ môi trường.</p>
+                            <p><strong>4. Không khí trong sạch:</strong> Mở cửa sổ thông thoáng, bài trí thêm cây xanh lọc khí.</p>
+                        </div>
+                    `,
+                    reflection: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Thay đổi trong quy trình tư duy sáng tạo:</h4>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed mb-2">
+                            Thay vì bế tắc trước tờ giấy trắng, AI đã cung cấp cho mình những "nguyên liệu sơ chế" sẵn để mình tập trung vào việc căn chỉnh, lựa chọn thông điệp và tối ưu hóa bố cục, giúp tiết kiệm tới 70% thời gian tìm kiếm nguyên liệu thô.
+                        </p>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                            ⚠️ <strong>Cân nhắc đạo đức:</strong> Luôn ý thức về bản quyền dữ liệu của ảnh AI, kiểm soát lỗi hiển thị chữ của DALL-E, và giữ lại nét riêng biệt trong tư duy sáng tạo của con người.
+                        </p>
+                    `
+                }
+            },
+            {
+                id: 6,
+                week: "Tuần 6",
+                title: "Sử dụng AI có trách nhiệm trong học tập",
+                tag: "An toàn & Liêm chính số",
+                icon: "shield-check",
+                desc: "Khảo sát chính sách quản lý AI tại các trường Đại học lớn tại Việt Nam và xây dựng bộ quy tắc cá nhân về học tập số an toàn.",
+                tabs: {
+                    process: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">So sánh chính sách AI giữa hai Đại học lớn:</h4>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-2 bg-emerald-50 rounded border border-emerald-100">
+                                <strong>ĐHQG-HCM (Kiểm soát chặt chẽ):</strong>
+                                <ul class="list-disc pl-4 mt-1 text-slate-600 space-y-1">
+                                    <li>Định vị AI chỉ là công cụ hỗ trợ ý tưởng tạm thời.</li>
+                                    <li>Nghiêm cấm đưa tài liệu nội bộ chưa công bố lên AI.</li>
+                                    <li>Sử dụng các phần mềm rà quét đầu ra văn bản để ngăn ngừa đạo văn.</li>
+                                </ul>
+                            </div>
+                            <div class="p-2 bg-blue-50 rounded border border-blue-100">
+                                <strong>ĐHQG-HN (Chủ động đào tạo):</strong>
+                                <ul class="list-disc pl-4 mt-1 text-slate-600 space-y-1">
+                                    <li>Phổ cập năng lực số thông qua môn học bắt buộc từ năm nhất.</li>
+                                    <li>Khuyến khích sinh viên tự thực hành dự án cá nhân bằng AI.</li>
+                                    <li>Thay đổi cách đánh giá sang thuyết trình trực tiếp để kiểm tra thực chất năng lực người học.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `,
+                    product: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">6 Nguyên tắc đạo đức cá nhân của mình:</h4>
+                        <div class="space-y-1.5 text-xs text-slate-700">
+                            <p>✈️ <strong>"Phi công và Trợ lý":</strong> Mình luôn giữ quyền đưa ra quyết định cuối cùng, AI chỉ là trợ lý hỗ trợ.</p>
+                            <p>🚫 <strong>"Nói không với Copy-Paste":</strong> Không bao giờ chép nguyên văn quá một câu do AI viết mà không biên tập lại.</p>
+                            <p>🧐 <strong>"Hoài nghi lành mạnh":</strong> Luôn tự kiểm chứng mọi số liệu, trích dẫn học thuật mà AI đề xuất.</p>
+                            <p>🔍 <strong>"Minh bạch tuyệt đối":</strong> Chủ động khai báo rõ ràng phần nào trong bài nộp có sự trợ giúp của AI.</p>
+                            <p>🛡️ <strong>"Bảo mật thông tin":</strong> Tuyệt đối không upload dữ liệu cá nhân hay bài viết chưa công bố lên AI công cộng.</p>
+                        </div>
+                    `,
+                    reflection: `
+                        <h4 class="text-purple-900 font-semibold text-sm mb-2">Liêm chính học thuật trong sư phạm:</h4>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed mb-3">
+                            Làm một nhà giáo tương lai, mình hiểu rằng liêm chính số chính là nền móng để xây dựng lòng tin học thuật. Sử dụng AI làm gia sư để sửa lỗi ngữ pháp là hợp lý, nhưng lạm dụng AI để làm bài hộ là gian lận.
+                        </p>
+                        <p class="text-slate-600 text-xs md:text-sm leading-relaxed font-semibold">
+                            💡 Người bị thay thế trong tương lai không phải là người giáo viên tiếng Anh, mà là người không biết cách sử dụng AI một cách thông minh và có đạo đức.
+                        </p>
+                    `
+                }
+            }
+        ];
+
+        let activeProjectId = null;
+        let activeTab = "process";
+
+        // Initial setup
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            lucide.createIcons();
+            evaluateAcademicStatus();
+        });
+
+        // Render projects list onto the grid
+        function renderProjects() {
+            const grid = document.getElementById("projects-grid");
+            grid.innerHTML = "";
+            projects.forEach(project => {
+                const card = document.createElement("div");
+                card.className = "glass-card rounded-2xl p-6 flex flex-col justify-between h-full";
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase font-bold text-purple-600 tracking-wider">${project.week}</span>
+                            <span class="bg-purple-100/60 text-purple-800 text-[10px] px-2.5 py-0.5 rounded-full font-semibold border border-purple-200/45">${project.tag}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-purple-50 rounded-xl text-purple-600">
+                                <i data-lucide="${project.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-slate-800 line-clamp-1">${project.title}</h3>
+                        </div>
+                        <p class="text-slate-500 text-xs md:text-sm leading-relaxed line-clamp-3">${project.desc}</p>
+                    </div>
+                    <div class="pt-6 border-t border-slate-100/60 mt-4 flex justify-between items-center">
+                        <span class="text-xs text-slate-400">Xem báo cáo chi tiết</span>
+                        <button onclick="openModal(${project.id})" class="text-xs font-semibold text-purple-600 hover:text-purple-800 flex items-center gap-1 transition-colors group">
+                            Khám phá ngay
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal triggers
+        function openModal(id) {
+            activeProjectId = id;
+            activeTab = "process";
+            
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById("modal-week-tag").textContent = project.week + " — " + project.tag;
+            document.getElementById("modal-title").textContent = project.title;
+            
+            updateModalContent();
+
+            const modal = document.getElementById("project-modal");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                modal.classList.add("opacity-100");
+                modal.querySelector(".transform").classList.remove("scale-95");
+                modal.querySelector(".transform").classList.add("scale-100");
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("project-modal");
+            modal.classList.remove("opacity-100");
+            modal.querySelector(".transform").classList.add("scale-95");
+            modal.querySelector(".transform").classList.remove("scale-100");
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 300);
+        }
+
+        // Handle inner modal tabs switching
+        function switchTab(tab) {
+            activeTab = tab;
+            
+            // Reset tab button states
+            const tabs = ["process", "product", "reflection"];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    btn.classList.add("border-purple-500", "text-purple-600");
+                    btn.classList.remove("border-transparent", "text-slate-500");
+                } else {
+                    btn.classList.remove("border-purple-500", "text-purple-600");
+                    btn.classList.add("border-transparent", "text-slate-500");
+                }
+            });
+
+            updateModalContent();
+        }
+
+        function updateModalContent() {
+            const project = projects.find(p => p.id === activeProjectId);
+            if (!project) return;
+
+            const body = document.getElementById("modal-body");
+            body.innerHTML = project.tabs[activeTab];
+            
+            // Re-render dynamically injected icons
+            lucide.createIcons();
+        }
+
+        // Playful interactive status checker matching the ethics principles (Week 6)
+        function evaluateAcademicStatus() {
+            const t1 = document.getElementById("toggle-1").checked; // Do (Brainstorm)
+            const t2 = document.getElementById("toggle-2").checked; // Don't (Copy 100%)
+            const t3 = document.getElementById("toggle-3").checked; // Do (Double check)
+
+            const container = document.getElementById("checkup-status");
+            
+            if (t2) {
+                // Warning Red status
+                container.className = "p-4 rounded-xl flex items-center gap-3 transition-colors duration-300 bg-rose-50 border border-rose-200 text-rose-900";
+                container.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div>
+                        <strong class="text-sm block">Đèn Đỏ: Cảnh báo vi phạm liêm chính!</strong>
+                        <span class="text-xs">Sao chép 100% nội dung AI là chưa trung thực trong tự học và vi phạm quy chế học thuật của ĐHQG đó nhé.</span>
+                    </div>
+                `;
+            } else if (t1 && t3) {
+                // Safe green status
+                container.className = "p-4 rounded-xl flex items-center gap-3 transition-colors duration-300 bg-emerald-50 border border-emerald-200 text-emerald-900";
+                container.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <div>
+                        <strong class="text-sm block">Đèn Xanh: Tuyệt vời, rất an toàn!</strong>
+                        <span class="text-xs">Sử dụng AI để gợi ý tư duy và luôn chủ động kiểm chứng nguồn là thói quen học tập cực kỳ thông minh, trách nhiệm.</span>
+                    </div>
+                `;
+            } else {
+                // Neutral amber status
+                container.className = "p-4 rounded-xl flex items-center gap-3 transition-colors duration-300 bg-amber-50 border border-amber-200 text-amber-900";
+                container.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="info"></i>
+                    </div>
+                    <div>
+                        <strong class="text-sm block">Vùng Trung Lập: Cần lưu ý hơn nè!</strong>
+                        <span class="text-xs">Bạn hãy cố gắng bật tính năng tự kiểm chứng thông tin từ AI để tránh các lỗi kiến thức học thuật sai lệch nha.</span>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
